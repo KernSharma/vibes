@@ -4,6 +4,14 @@ Text yourself a mood, get a Spotify playlist built from your own library by a mo
 running on your Mac. Nothing leaves the machine except Spotify API calls and a
 fixed-vocabulary push notification.
 
+**The result, in one picture.** I hid each of my 26 playlists and asked the system to rebuild
+it from the playlist's name alone. Left panel (the pre-registered comparison): Gemma 0.24
+precision@n vs plain embedding search 0.19. The 95% interval for that difference includes zero,
+so the eval does not show that the 31B model adds anything. It does beat a cross-encoder
+re-ranker. Full write-up, including the right panel: [`docs/writeup.md`](docs/writeup.md).
+
+![precision@n by condition, with 95% CIs](docs/eval-reconstruction.png)
+
 ```
 iMessage to self:  vibe: late drive home, kind of sad, no rap
          ↓ (launchd poller, every 2 min, reads Messages' chat.db read-only)
